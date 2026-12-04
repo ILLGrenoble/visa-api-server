@@ -29,6 +29,7 @@ import java.util.Date;
         AND pat.user IS NULL
         AND pat.deletedAt IS NULL
         AND pat.instance.deletedAt IS NULL
+        ORDER BY pat.id
     """),
 })
 @Table(name = "personal_access_token")
