@@ -84,6 +84,15 @@ import java.util.Date;
         AND i.deletedAt IS NULL
         ORDER BY ids.id DESC
     """),
+    @NamedQuery(name = "instanceDesktopSession.getAllIdle", query = """
+        SELECT ids
+        FROM InstanceDesktopSession ids
+        LEFT JOIN Instance i on ids.instanceId = i.id
+        WHERE ids.lastSeenAt < :timeAgo
+        AND ids.closedAt IS NULL
+        AND i.deletedAt IS NULL
+        ORDER BY ids.id DESC
+    """),
     @NamedQuery(name = "instanceDesktopSession.getAllWithConnectedUserByConnectionId", query = """
         SELECT ids, new eu.ill.visa.common.vdi.domain.ConnectedUser(u.id, u.firstName, u.lastName, ids.role)
         FROM InstanceDesktopSession ids

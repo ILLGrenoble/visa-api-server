@@ -106,6 +106,13 @@ public class InstanceDesktopSessionRepository extends AbstractRepository<Instanc
         return query.getResultList();
     }
 
+    public List<InstanceDesktopSession> getAllIdle(Integer idleTimeS) {
+        final TypedQuery<InstanceDesktopSession> query = getEntityManager().createNamedQuery("instanceDesktopSession.getAllIdle", InstanceDesktopSession.class);
+        final Date timeAgo = new Date(new Date().getTime() - idleTimeS * 1000);
+        query.setParameter("timeAgo", timeAgo);
+        return query.getResultList();
+    }
+
     public List<Tuple2<InstanceDesktopSession, ConnectedUser>> getAllWithConnectedUserByConnectionId(final String connectionId) throws Tuple2Query.Tuple2QueryException {
         final TypedQuery<Object[]> query = getEntityManager().createNamedQuery("instanceDesktopSession.getAllWithConnectedUserByConnectionId", Object[].class);
         query.setParameter("connectionId", connectionId);
@@ -181,5 +188,4 @@ public class InstanceDesktopSessionRepository extends AbstractRepository<Instanc
             merge(instanceDesktopSession);
         }
     }
-
 }

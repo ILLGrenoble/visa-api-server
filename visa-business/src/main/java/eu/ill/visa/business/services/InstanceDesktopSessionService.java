@@ -21,6 +21,8 @@ public class InstanceDesktopSessionService {
 
     private static final Logger logger = LoggerFactory.getLogger(InstanceDesktopSessionService.class);
 
+    private static final int DEFUNCT_TIME_SECONDS = 300;
+
     private final InstanceDesktopSessionRepository repository;
     private final InstanceService instanceService;
     private final BookingRequestService bookingRequestService;
@@ -82,6 +84,18 @@ public class InstanceDesktopSessionService {
 
     public List<InstanceDesktopSession> getAllByConnectionId(final String connectionId) {
         return this.repository.getAllByConnectionId(connectionId);
+    }
+
+    public List<InstanceDesktopSession> getAllDefunct(final Integer idleTimeS) {
+        return this.repository.getAllIdle(idleTimeS);
+    }
+
+    public Integer handleAllDefunct() {
+        List<InstanceDesktopSession> sessions = this.getAllDefunct(DEFUNCT_TIME_SECONDS);
+        for (InstanceDesktopSession session : sessions) {
+           this.close(session);
+        }
+        return sessions.size();
     }
 
     public List<Tuple2<InstanceDesktopSession, ConnectedUser>> getAllWithConnectedUserByConnectionId(final String connectionId) {
