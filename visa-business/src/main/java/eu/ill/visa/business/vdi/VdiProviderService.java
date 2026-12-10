@@ -116,13 +116,13 @@ public class VdiProviderService {
 
     public void onSessionConnect(final Long instanceId, final String protocol, final String connectionId, final String clientId, final ConnectedUser user) {
 
-        // Create a new InstanceDesktopSession
-        final InstanceDesktopSession instanceDesktopSession = instanceDesktopSessionService.create(connectionId, clientId, instanceId, user.id(), user.role(), protocol);
-        logger.info("User {} created {} session {}", getInstanceAndUser(instanceId, user), protocol, connectionId);
-
         boolean unlockSession = vdiConfiguration.ownerDisconnectionPolicy().equals(VDIConfiguration.OWNER_DISCONNECTION_POLICY_LOCK_ROOM)
             && user.role().equals(InstanceMemberRole.OWNER)
             && !instanceDesktopSessionService.isOwnerConnected(connectionId);
+
+        // Create a new InstanceDesktopSession
+        final InstanceDesktopSession instanceDesktopSession = instanceDesktopSessionService.create(connectionId, clientId, instanceId, user.id(), user.role(), protocol);
+        logger.info("User {} created {} session {}", getInstanceAndUser(instanceId, user), protocol, connectionId);
 
         // Remove instance from instance_expiration table if it is there due to inactivity
         this.instanceExpirationService.onInstanceActivated(instanceId);
