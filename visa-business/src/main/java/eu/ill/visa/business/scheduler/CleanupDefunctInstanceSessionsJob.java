@@ -22,7 +22,7 @@ public class CleanupDefunctInstanceSessionsJob {
     }
 
     // Run every minute
-    @Scheduled(cron="15 * * ? * *",  concurrentExecution = Scheduled.ConcurrentExecution.SKIP)
+    @Scheduled(cron="15 * * ? * *",  concurrentExecution = Scheduled.ConcurrentExecution.SKIP, skipExecutionIf = SchedulerNotEnabled.class)
     public void execute() {
         logger.debug("Executing defunct instance desktop session cleanup job...");
 
