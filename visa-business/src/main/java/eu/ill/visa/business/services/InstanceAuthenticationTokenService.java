@@ -97,14 +97,14 @@ public class InstanceAuthenticationTokenService {
             throw new InvalidTokenException("Authentication session ticket not found");
         }
 
+        // Delete the authentication token to ensure it isn't reused
+        this.delete(authenticationToken);
+
         if (authenticationToken.isExpired(15)) {
             throw new InvalidTokenException("Authentication session ticket has expired");
         }
 
         logger.info("Authentication token {} for user {} is valid", token, authenticationToken.getUser().getFullName());
-
-        // Delete the authentication token to ensure it isn't reused
-        this.delete(authenticationToken);
 
         return authenticationToken;
     }

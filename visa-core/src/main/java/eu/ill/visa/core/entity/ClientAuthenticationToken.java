@@ -11,9 +11,10 @@ import java.util.Date;
             SELECT c FROM ClientAuthenticationToken c
             WHERE c.token = :token
             AND c.clientId = :clientId
-    """),
+            ORDER BY c.id DESC
+    """), // order by desc to get the latest (in case there are multiple rows).
     @NamedQuery(name = "clientAuthenticationToken.getAll", query = """
-            SELECT c FROM InstanceAuthenticationToken c
+            SELECT c FROM ClientAuthenticationToken c
     """),
 })
 @Table(name = "client_authentication_token")

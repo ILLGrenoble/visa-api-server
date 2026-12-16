@@ -61,12 +61,12 @@ public class ClientAuthenticationTokenService {
             throw new InvalidTokenException("Client authentication token not found");
         }
 
+        // Delete the authentication token to ensure it isn't reused
+        this.delete(authenticationToken);
+
         if (authenticationToken.isExpired(15)) {
             throw new InvalidTokenException("Client authentication token has expired");
         }
-
-        // Delete the authentication token to ensure it isn't reused
-        this.delete(authenticationToken);
 
         return authenticationToken;
     }
