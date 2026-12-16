@@ -1,3 +1,7 @@
+3.9.1-1 16/12/2026
+================
+ * Hotfix to correct client authentication tokens being correctly retrieved from the DB, clearing them even if they fail (job included too), and increasing the timeout to allow for clients in sleeping state (js running slowly).
+
 3.9.1 18/11/2026
 ================
  * Rebuild with latest Amazon Corretto 21 image (fixes CVE-2026-114938)
