@@ -61,12 +61,13 @@ public class ClientAuthenticationTokenService {
             throw new InvalidTokenException("Client authentication token not found");
         }
 
-        if (authenticationToken.isExpired(15)) {
-            throw new InvalidTokenException("Client authentication token has expired");
-        }
-
         // Delete the authentication token to ensure it isn't reused
         this.delete(authenticationToken);
+
+        // Make the timeout large as some JS processes can run extremely slowly if they are idle (running as background tabs)
+        if (authenticationToken.isExpired(120)) {
+            throw new InvalidTokenException("Client authentication token has expired");
+        }
 
         return authenticationToken;
     }
