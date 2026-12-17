@@ -7,7 +7,7 @@ import org.eclipse.microprofile.graphql.Input;
 public class BookingRequestResponseInput {
 
     private @NotNull Boolean accepted;
-    private @NotNull String comments;
+    private String comments;
 
     public Boolean getAccepted() {
         return accepted;
